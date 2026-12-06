@@ -1,0 +1,29 @@
+# Python / Backend
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Frontend dependencies (frontend/dist is kept so teammates don't need Node.js to run)
+frontend/node_modules/
+
+# Machine-local & user-generated runtime data
+backend/app/storage/renders/
+backend/app/storage/uploads/
+backend/app/storage/export_packs/
+backend/app/storage/sfx/*.wav
+backend/app/storage/projects/*.json
+backend/app/storage/assets/
+backend/app/storage/assets_manifest.json
+backend/app/storage/characters/
+backend/app/storage/characters_manifest.json
+backend/app/storage/cloned_voices.json
+backend/app/storage/system_settings.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
+
+# External binaries (downloaded automatically by setup_team.ps1)
+tools/rhubarb/
