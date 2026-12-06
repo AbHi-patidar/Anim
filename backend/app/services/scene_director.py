@@ -47,7 +47,8 @@ WARM_KEYWORDS = {"story", "team", "people", "creator", "welcome", "you", "human"
 
 STREET_KEYWORDS = {"street", "city", "market", "stall", "food", "chaat", "traffic", "road", "outside", "bus", "signal", "auto", "gaadi", "car", "baarish", "barish", "rain", "ghar", "गली", "बाजार", "सड़क", "खाना", "gali", "bazaar", "sadak"}
 ROOM_KEYWORDS = {"room", "home", "bedroom", "morning", "sleep", "घर", "कमरा", "सुबह", "kamra"}
-NATURE_KEYWORDS = {"wild", "forest", "nature", "park", "tree", "jungle", "elephant", "trunk", "animal", "sun", "river", "mountain", "जंगल", "पेड़", "हाथी", "प्रकृति", "nadi", "jangal", "ped"}
+NATURE_KEYWORDS = {"wild", "forest", "nature", "park", "tree", "jungle", "elephant", "trunk", "animal", "sun", "river", "जंगल", "पेड़", "हाथी", "प्रकृति", "nadi", "jangal", "ped"}
+MOUNTAIN_KEYWORDS = {"mountain", "mountains", "hill", "hills", "peak", "alps", "ridge", "पहाड़", "पर्वत"}
 CLASSROOM_KEYWORDS = {"school", "class", "classroom", "teacher", "exam", "study", "स्कूल", "कक्षा", "पढ़ाई", "टीचर", "padhai"}
 KITCHEN_KEYWORDS = {"kitchen", "cook", "cooking", "recipe", "breakfast", "dinner", "रसोई", "बनाना", "rasoi"}
 CAFE_KEYWORDS = {"cafe", "coffee", "restaurant", "latte", "waiter", "chai", "tea", "dukaan", "दुकान", "चाय", "कैफे", "कॉफी", "रेस्टोरेंट"}
@@ -188,6 +189,8 @@ def _choose_environment(tokens: set[str], index: int) -> EnvironmentType:
         return "kitchen"
     if tokens & PODCAST_KEYWORDS:
         return "stage_podcast"
+    if tokens & MOUNTAIN_KEYWORDS:
+        return "mountains"
     if tokens & NATURE_KEYWORDS:
         return "nature_park"
     if tokens & ROOM_KEYWORDS:
@@ -215,6 +218,10 @@ def _choose_prop(tokens: set[str]) -> PropType:
         return "trophy"
     if tokens & {"announce", "news", "launch", "subscribe", "shout", "megaphone", "खबर", "ऐलान"}:
         return "megaphone"
+    if tokens & {"bike", "bicycle", "cycle", "cycling", "pedal", "pedals", "wheels"}:
+        return "bike"
+    if tokens & {"helmet"}:
+        return "helmet"
     return "none"
 
 

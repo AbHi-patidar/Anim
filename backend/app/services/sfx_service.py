@@ -59,6 +59,23 @@ def ensure_sfx_library() -> dict[str, Path]:
         _write_wav(ding_path, sig, rate)
     files["ding"] = ding_path
 
+    bell_path = SFX_DIR / "bike_bell.wav"
+    if not bell_path.exists():
+        dur = 0.65
+        t = np.linspace(0, dur, int(rate * dur), endpoint=False)
+        sig = np.zeros_like(t)
+        for offset in (0.0, 0.16):
+            mask = t >= offset
+            lt = np.maximum(0.0, t - offset)
+            ring = (
+                0.55 * np.sin(2 * np.pi * 2150 * lt)
+                + 0.30 * np.sin(2 * np.pi * 3225 * lt)
+                + 0.15 * np.sin(2 * np.pi * 4300 * lt)
+            ) * np.exp(-lt * 10.5)
+            sig[mask] += ring[mask]
+        _write_wav(bell_path, 0.55 * sig, rate)
+    files["bike_bell"] = bell_path
+
     return files
 
 

@@ -14,11 +14,11 @@ TemplateType = Literal[
     "story_2d",
 ]
 VisualStyle = Literal["story_2d", "toon_story", "studio_3d"]
-PoseType = Literal["standing", "sitting_bed", "sitting_chair"]
+PoseType = Literal["standing", "sitting_bed", "sitting_chair", "riding_bike"]
 EyeState = Literal["normal", "half_lidded", "wide", "angry", "wink", "sad", "teary"]
-ComicFx = Literal["none", "speed_lines", "sweat_drop", "sparkle", "rain", "heart", "tear_drop"]
+ComicFx = Literal["none", "speed_lines", "sweat_drop", "sparkle", "rain", "heart", "tear_drop", "chain_arrows"]
 CameraFx = Literal["none", "impact_zoom", "camera_shake", "whip_pan"]
-SfxCue = Literal["none", "pop", "whoosh", "boom", "ding"]
+SfxCue = Literal["none", "pop", "whoosh", "boom", "ding", "bike_bell"]
 PartnerRole = Literal["none", "elder", "friend", "student", "shopkeeper"]
 BgmPreset = Literal["auto", "none", "emotional_piano", "lofi_chill", "upbeat_story"]
 
@@ -35,6 +35,7 @@ ArmAction = Literal[
     "on_head",
     "rest_on_table",
     "hold_prop",
+    "thumbs_up",
 ]
 LegsAction = Literal["auto", "standing", "walk_cycle", "sitting_bed", "sitting_chair", "jump"]
 MouthMode = Literal["auto_lipsync", "toothy_grin", "flat_bored", "shocked_o", "warm_smile", "sad_frown"]
@@ -43,6 +44,9 @@ EnvironmentType = Literal[
     "cozy_room",
     "city_street",
     "nature_park",
+    "mountains",
+    "garage",
+    "city_lookout",
     "classroom",
     "kitchen",
     "cafe",
@@ -50,7 +54,7 @@ EnvironmentType = Literal[
     "space",
     "stage_podcast",
 ]
-PropType = Literal["none", "laptop", "phone", "megaphone", "trophy", "coffee_cup", "coin", "rupee_note", "umbrella", "bag"]
+PropType = Literal["none", "laptop", "phone", "megaphone", "trophy", "coffee_cup", "coin", "rupee_note", "umbrella", "bag", "bike", "helmet"]
 CameraAngle = Literal["pan", "zoom", "orbit", "close_up"]
 LightingPreset = Literal["studio", "neon_dark", "warm_key", "clean_daylight"]
 AnimationAction = Literal[
@@ -142,6 +146,7 @@ class SceneSpec(BaseModel):
     character_mood: Literal["neutral", "excited", "explaining", "shocked", "thinking", "sad", "warm"] = "explaining"
     # 2D Storytime / Animate / AE FX + Per-Body-Part Controls
     pose: PoseType = "standing"
+    has_helmet: bool = False
     eye_state: EyeState = "normal"
     head_action: HeadAction = "auto"
     torso_posture: TorsoPosture = "auto"

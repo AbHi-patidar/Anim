@@ -309,6 +309,9 @@ export const SceneEditor: React.FC<Props> = ({
                     <option value="cozy_room">Cozy Room</option>
                     <option value="city_street">City Street</option>
                     <option value="nature_park">Nature / Park</option>
+                    <option value="mountains">Mountains</option>
+                    <option value="garage">Animated Garage</option>
+                    <option value="city_lookout">Sunny City Lookout</option>
                     <option value="classroom">Classroom</option>
                     <option value="kitchen">Kitchen</option>
                     <option value="cafe">Cafe</option>
@@ -334,6 +337,8 @@ export const SceneEditor: React.FC<Props> = ({
                     <option value="rupee_note">Rupee Cash Note</option>
                     <option value="umbrella">Rain Umbrella</option>
                     <option value="bag">Backpack / Bag</option>
+                    <option value="bike">Bicycle</option>
+                    <option value="helmet">Cycling Helmet</option>
                   </select>
                 </div>
 
@@ -544,6 +549,7 @@ export const SceneEditor: React.FC<Props> = ({
                           <option value="on_head">Hand on Head (Shocked)</option>
                           <option value="rest_on_table">Rest on Table</option>
                           <option value="hold_prop">Hold Prop</option>
+                          <option value="thumbs_up">Thumbs Up</option>
                         </select>
                       </div>
                       <div className="field">
@@ -563,6 +569,7 @@ export const SceneEditor: React.FC<Props> = ({
                           <option value="on_head">Hand on Head (Shocked)</option>
                           <option value="rest_on_table">Rest on Table</option>
                           <option value="hold_prop">Hold Prop</option>
+                          <option value="thumbs_up">Thumbs Up</option>
                         </select>
                       </div>
                       <div className="field">
@@ -612,6 +619,7 @@ export const SceneEditor: React.FC<Props> = ({
                       <option value="standing">Standing</option>
                       <option value="sitting_bed">Sitting on Bed</option>
                       <option value="sitting_chair">Sitting at Table</option>
+                      <option value="riding_bike">Riding Bicycle</option>
                     </select>
                   </div>
                   <div className="field">
@@ -657,6 +665,7 @@ export const SceneEditor: React.FC<Props> = ({
                       <option value="speed_lines">Anime Speed Lines</option>
                       <option value="sweat_drop">Sweat Drop</option>
                       <option value="sparkle">Sparkle Stars</option>
+                      <option value="chain_arrows">Chain Energy Arrows</option>
                     </select>
                   </div>
                   <div className="field">
@@ -671,6 +680,7 @@ export const SceneEditor: React.FC<Props> = ({
                       <option value="whoosh">Whoosh</option>
                       <option value="boom">Dramatic Boom</option>
                       <option value="ding">Sparkle Ding</option>
+                      <option value="bike_bell">Bicycle Bell</option>
                     </select>
                   </div>
                 </div>

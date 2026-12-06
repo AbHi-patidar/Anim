@@ -6,11 +6,11 @@ export type TemplateType =
   | "timeline_map"
   | "story_2d";
 export type VisualStyle = "story_2d" | "toon_story" | "studio_3d";
-export type PoseType = "standing" | "sitting_bed" | "sitting_chair";
+export type PoseType = "standing" | "sitting_bed" | "sitting_chair" | "riding_bike";
 export type EyeState = "normal" | "half_lidded" | "wide" | "angry" | "wink" | "sad" | "teary";
-export type ComicFx = "none" | "speed_lines" | "sweat_drop" | "sparkle" | "rain" | "heart" | "tear_drop";
+export type ComicFx = "none" | "speed_lines" | "sweat_drop" | "sparkle" | "rain" | "heart" | "tear_drop" | "chain_arrows";
 export type CameraFx = "none" | "impact_zoom" | "camera_shake" | "whip_pan";
-export type SfxCue = "none" | "pop" | "whoosh" | "boom" | "ding";
+export type SfxCue = "none" | "pop" | "whoosh" | "boom" | "ding" | "bike_bell";
 export type PartnerRole = "none" | "elder" | "friend" | "student" | "shopkeeper";
 export type BgmPreset = "auto" | "none" | "emotional_piano" | "lofi_chill" | "upbeat_story";
 export type HeadAction = "auto" | "idle_bob" | "nod_yes" | "shake_no" | "tilt_curious" | "excited_bob";
@@ -25,7 +25,8 @@ export type ArmAction =
   | "crossed"
   | "on_head"
   | "rest_on_table"
-  | "hold_prop";
+  | "hold_prop"
+  | "thumbs_up";
 export type LegsAction = "auto" | "standing" | "walk_cycle" | "sitting_bed" | "sitting_chair" | "jump";
 export type MouthMode = "auto_lipsync" | "toothy_grin" | "flat_bored" | "shocked_o" | "warm_smile" | "sad_frown";
 
@@ -44,13 +45,16 @@ export type EnvironmentType =
   | "cozy_room"
   | "city_street"
   | "nature_park"
+  | "mountains"
+  | "garage"
+  | "city_lookout"
   | "classroom"
   | "kitchen"
   | "cafe"
   | "office"
   | "space"
   | "stage_podcast";
-export type PropType = "none" | "laptop" | "phone" | "megaphone" | "trophy" | "coffee_cup" | "coin" | "rupee_note" | "umbrella" | "bag";
+export type PropType = "none" | "laptop" | "phone" | "megaphone" | "trophy" | "coffee_cup" | "coin" | "rupee_note" | "umbrella" | "bag" | "bike" | "helmet";
 export type CameraAngle = "pan" | "zoom" | "orbit" | "close_up";
 export type LightingPreset = "studio" | "neon_dark" | "warm_key" | "clean_daylight";
 export type AnimationAction =
@@ -129,6 +133,7 @@ export interface SceneSpec {
   character_hair_color?: string;
   character_mood: MoodType;
   pose?: PoseType;
+  has_helmet?: boolean;
   eye_state?: EyeState;
   head_action?: HeadAction;
   torso_posture?: TorsoPosture;

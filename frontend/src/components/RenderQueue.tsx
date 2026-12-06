@@ -47,6 +47,13 @@ export const RenderQueue: React.FC<Props> = ({ project, hw, onChange, onSaveProj
   const previewVideoUrl = activeJob?.output_video_url || project.last_render_url;
   const isVertical = r.aspect_ratio === "9:16";
   const resText = isVertical ? `1080×1920 (9:16 Shorts)` : `1920×1080 (16:9 YouTube)`;
+  const needsBlender =
+    project.scenes.length > 0
+      ? project.scenes.some((sc) => sc.template !== "story_2d")
+      : project.visual_style !== "story_2d";
+  const missingFfmpeg = !hw?.ffmpeg_path;
+  const missingBlenderFor3d = needsBlender && !hw?.blender_path;
+  const renderLocked = starting || missingFfmpeg || missingBlenderFor3d;
 
   return (
     <div className="content">
@@ -154,14 +161,14 @@ export const RenderQueue: React.FC<Props> = ({ project, hw, onChange, onSaveProj
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 8 }}>
           <button
             className="btn btn-primary"
-            disabled={starting || !hw?.blender_path || !hw?.ffmpeg_path}
+            disabled={renderLocked}
             onClick={() => triggerRender("draft")}
           >
             <Play size={14} /> Render Fast Draft ({hw?.active_settings.draft_scale || 50}%)
           </button>
           <button
             className="btn btn-accent"
-            disabled={starting || !hw?.blender_path || !hw?.ffmpeg_path}
+            disabled={renderLocked}
             onClick={() => triggerRender("final")}
           >
             <Rocket size={14} /> Render Final 1080p MP4
@@ -184,9 +191,11 @@ export const RenderQueue: React.FC<Props> = ({ project, hw, onChange, onSaveProj
           to Google Colab (T4 GPU) to render 1080p Cycles 10–20× faster for free!
         </div>
 
-        {(!hw?.blender_path || !hw?.ffmpeg_path) && (
+        {(missingFfmpeg || missingBlenderFor3d) && (
           <div className="muted" style={{ color: "#fcd34d", marginTop: 8 }}>
-            Blender or FFmpeg was not detected yet. Check the System Profile tab to verify installation.
+            {missingFfmpeg
+              ? "FFmpeg was not detected yet. Check the System Profile tab to verify installation."
+              : "Blender was not detected yet for 3D scenes. Check System Profile, switch scenes to 2D Storytime, or use Export Free Colab GPU Pack."}
           </div>
         )}
         {err && <div style={{ color: "#fca5a5", marginTop: 8 }}>{err}</div>}

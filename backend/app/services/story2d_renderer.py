@@ -250,10 +250,111 @@ def _draw_room_layers(
         d.chord([-int(w * 0.1), int(h * 0.56), int(w * 0.65), h], 180, 360, fill=(84, 172, 88, 255), outline=INK, width=lw)
         d.chord([int(w * 0.38), int(h * 0.58), int(w * 1.1), h], 180, 360, fill=(68, 156, 76, 255), outline=INK, width=lw)
         d.rectangle([0, hor_y, w, h], fill=(74, 178, 92, 255), outline=INK, width=lw)
+        # Scenic paved park path for riding
+        d.rectangle([0, int(h * 0.78), w, int(h * 0.94)], fill=(214, 198, 168, 255), outline=INK, width=lw)
+        for px in range(int(w * 0.04), w, int(w * 0.20)):
+            d.rectangle([px, int(h * 0.85), px + int(w * 0.10), int(h * 0.87)], fill=(248, 244, 232, 210))
         for tx in (0.10, 0.88):
             cx_t = int(w * tx)
             d.rectangle([cx_t - 16, int(h * 0.42), cx_t + 16, hor_y + 10], fill=(120, 74, 48, 255), outline=INK, width=lw)
             d.ellipse([cx_t - 70, int(h * 0.22), cx_t + 70, int(h * 0.48)], fill=(34, 139, 64, 255), outline=INK, width=lw)
+
+    elif env_name == "garage":
+        floor_y = int(h * 0.76)
+        _draw_sky_gradient(d, w, floor_y, (254, 243, 199), (253, 230, 138))
+        # Colorful garage concrete floor + bright accent rug/mat
+        d.rectangle([0, floor_y, w, h], fill=(148, 163, 184, 255), outline=INK, width=lw)
+        d.rectangle([0, floor_y - int(h * 0.025), w, floor_y], fill=(59, 130, 246, 255), outline=INK, width=lw)
+        # Garage workbench & red toolbox on left
+        d.rounded_rectangle([int(w * 0.04), int(h * 0.48), int(w * 0.25), floor_y + 10], radius=8, fill=(56, 189, 248, 255), outline=INK, width=lw)
+        d.rectangle([int(w * 0.03), int(h * 0.45), int(w * 0.26), int(h * 0.50)], fill=(180, 120, 68, 255), outline=INK, width=lw)
+        d.rounded_rectangle([int(w * 0.08), int(h * 0.36), int(w * 0.18), int(h * 0.45)], radius=6, fill=(239, 68, 68, 255), outline=INK, width=lw)
+        # Pegboard with colorful tools
+        d.rounded_rectangle([int(w * 0.05), int(h * 0.13), int(w * 0.26), int(h * 0.33)], radius=8, fill=(249, 115, 22, 255), outline=INK, width=lw)
+        for tx_p in (0.09, 0.14, 0.19, 0.23):
+            d.line([int(w * tx_p), int(h * 0.17), int(w * tx_p), int(h * 0.29)], fill=(226, 232, 240, 255), width=max(4, lw + 2))
+            d.ellipse([int(w * tx_p) - 6, int(h * 0.16), int(w * tx_p) + 6, int(h * 0.20)], fill=(250, 204, 21, 255), outline=INK, width=1)
+        # Sunny garage window on right
+        wx1, wy1, wx2, wy2 = int(w * 0.68), int(h * 0.14), int(w * 0.93), int(h * 0.44)
+        d.rectangle([wx1, wy1, wx2, wy2], fill=(125, 211, 252, 255), outline=(59, 130, 246, 255), width=lw + 3)
+        d.line([int((wx1 + wx2) / 2), wy1, int((wx1 + wx2) / 2), wy2], fill=(59, 130, 246, 255), width=lw)
+        d.line([wx1, int((wy1 + wy2) / 2), wx2, int((wy1 + wy2) / 2)], fill=(59, 130, 246, 255), width=lw)
+        d.ellipse([int(w * 0.84), int(h * 0.17), int(w * 0.90), int(h * 0.27)], fill=(253, 224, 71, 255))
+
+    elif env_name == "city_lookout":
+        hor_y = int(h * 0.72)
+        _draw_sky_gradient(d, w, hor_y, (56, 164, 242), (254, 240, 138))
+        d.ellipse([int(w * 0.78), int(h * 0.09), int(w * 0.89), int(h * 0.26)], fill=(253, 224, 71, 255), outline=INK, width=lw)
+        for cx_c, cy_c, cw_c in ((0.12, 0.13, 0.16), (0.46, 0.11, 0.17)):
+            px, py, pw = int(w * cx_c), int(h * cy_c), int(w * cw_c)
+            ph = int(h * 0.08)
+            d.ellipse([px, py, px + pw, py + ph], fill=(255, 255, 255, 235))
+            d.ellipse([px + int(pw * 0.22), py - int(ph * 0.35), px + int(pw * 0.78), py + int(ph * 0.75)], fill=(255, 255, 255, 240))
+        # Sunny distant city skyline below the lookout
+        skyline_cols = [(99, 128, 174, 255), (124, 152, 196, 255), (84, 112, 158, 255), (140, 168, 206, 255)]
+        for i, bx in enumerate([0.02, 0.13, 0.24, 0.36, 0.48, 0.60, 0.72, 0.83, 0.92]):
+            x1, x2 = int(w * bx), int(w * (bx + 0.10))
+            top_b = int(h * (0.34 + (i % 4) * 0.06))
+            d.rectangle([x1, top_b, x2, hor_y], fill=skyline_cols[i % len(skyline_cols)], outline=INK, width=max(1, lw - 1))
+            for wy in range(top_b + 14, int(h * 0.64), 24):
+                d.rectangle([x1 + 8, wy, x2 - 8, wy + 10], fill=(254, 249, 195, 215))
+        # Scenic lookout railing + stone terrace
+        rail_y = int(h * 0.63)
+        d.line([0, rail_y, w, rail_y], fill=(120, 74, 48, 255), width=max(6, lw + 4))
+        for rx in range(int(w * 0.06), w, int(w * 0.12)):
+            d.rectangle([rx - 5, rail_y, rx + 5, hor_y], fill=(146, 94, 58, 255), outline=INK, width=max(1, lw - 1))
+        d.rectangle([0, hor_y, w, int(h * 0.76)], fill=(148, 163, 184, 255), outline=INK, width=lw)
+        d.rectangle([0, int(h * 0.76), w, h], fill=(100, 116, 139, 255), outline=INK, width=lw)
+
+    elif env_name == "mountains":
+        hor_y = int(h * 0.72)
+        if moody_rain:
+            _draw_sky_gradient(d, w, hor_y, (56, 76, 104), (118, 140, 166))
+        else:
+            _draw_sky_gradient(d, w, hor_y, (72, 152, 232), (186, 228, 254))
+            d.ellipse([int(w * 0.80), int(h * 0.08), int(w * 0.90), int(h * 0.24)], fill=(253, 224, 71, 255), outline=INK, width=lw)
+
+        for cx_c, cy_c, cw_c in ((0.14, 0.14, 0.16), (0.48, 0.10, 0.18)):
+            px, py, pw = int(w * cx_c), int(h * cy_c), int(w * cw_c)
+            ph = int(h * 0.09)
+            d.ellipse([px, py, px + pw, py + ph], fill=(255, 255, 255, 230))
+            d.ellipse([px + int(pw * 0.22), py - int(ph * 0.35), px + int(pw * 0.78), py + int(ph * 0.75)], fill=(255, 255, 255, 235))
+
+        far_peaks = [
+            (-0.04, 0.72), (0.12, 0.24), (0.28, 0.56), (0.44, 0.18),
+            (0.60, 0.52), (0.76, 0.21), (0.94, 0.50), (1.06, 0.32), (1.06, 0.72),
+        ]
+        d.polygon([(int(w * px), int(h * py)) for px, py in far_peaks], fill=(116, 144, 184, 255), outline=INK, width=lw)
+        for pkx, pky, span in ((0.12, 0.24, 0.065), (0.44, 0.18, 0.075), (0.76, 0.21, 0.070)):
+            d.polygon([
+                (int(w * pkx), int(h * pky)),
+                (int(w * (pkx - span)), int(h * (pky + 0.13))),
+                (int(w * (pkx - span * 0.3)), int(h * (pky + 0.10))),
+                (int(w * pkx), int(h * (pky + 0.14))),
+                (int(w * (pkx + span * 0.35)), int(h * (pky + 0.10))),
+                (int(w * (pkx + span)), int(h * (pky + 0.13))),
+            ], fill=(248, 250, 252, 255), outline=INK, width=max(1, lw - 1))
+
+        mid_peaks = [
+            (-0.04, 0.72), (0.04, 0.44), (0.20, 0.62), (0.34, 0.38),
+            (0.52, 0.64), (0.68, 0.40), (0.86, 0.60), (1.04, 0.42), (1.04, 0.72),
+        ]
+        d.polygon([(int(w * px), int(h * py)) for px, py in mid_peaks], fill=(64, 118, 112, 255), outline=INK, width=lw)
+
+        d.chord([-int(w * 0.08), int(h * 0.57), int(w * 0.62), h], 180, 360, fill=(72, 162, 86, 255), outline=INK, width=lw)
+        d.chord([int(w * 0.40), int(h * 0.59), int(w * 1.08), h], 180, 360, fill=(58, 144, 74, 255), outline=INK, width=lw)
+        for tx, th in ((0.08, 0.22), (0.16, 0.18), (0.84, 0.20), (0.92, 0.24)):
+            cx_t = int(w * tx)
+            base_t = hor_y + 4
+            top_t = int(h * (0.72 - th))
+            d.rectangle([cx_t - 6, base_t - 22, cx_t + 6, base_t], fill=(120, 74, 48, 255), outline=INK, width=max(1, lw - 1))
+            d.polygon([(cx_t, top_t), (cx_t - 30, base_t - 18), (cx_t + 30, base_t - 18)], fill=(22, 128, 66, 255), outline=INK, width=lw)
+            d.polygon([(cx_t, top_t - 16), (cx_t - 22, base_t - 44), (cx_t + 22, base_t - 44)], fill=(34, 150, 76, 255), outline=INK, width=lw)
+
+        d.rectangle([0, hor_y, w, int(h * 0.79)], fill=(74, 178, 92, 255), outline=INK, width=lw)
+        d.rectangle([0, int(h * 0.79), w, h], fill=(51, 65, 85, 255), outline=INK, width=lw)
+        for rx in range(int(w * 0.05), w, int(w * 0.18)):
+            d.rectangle([rx, int(h * 0.88), rx + int(w * 0.09), int(h * 0.91)], fill=(250, 204, 21, 225))
 
     else:  # studio / space / stage_podcast
         floor_y = int(h * 0.77)
@@ -316,8 +417,126 @@ def _draw_prop(d: ImageDraw.ImageDraw, prop: str, hx: int, hy: int, lw: int, fr:
         d.polygon([(hx - 14, hy - 24), (hx + 14, hy - 24), (hx + 6, hy - 4), (hx - 6, hy - 4)], fill=(245, 158, 11, 255), outline=INK, width=lw)
     elif prop == "laptop":
         d.rounded_rectangle([hx - 24, hy - 18, hx + 24, hy + 6], radius=5, fill=(148, 163, 184, 255), outline=INK, width=lw)
+    elif prop == "helmet":
+        d.chord([hx - 22, hy - 22, hx + 22, hy + 10], 180, 360, fill=(245, 158, 11, 255), outline=INK, width=lw)
+        d.rounded_rectangle([hx - 24, hy - 7, hx + 26, hy - 1], radius=3, fill=(239, 68, 68, 255), outline=INK, width=max(1, lw - 1))
+        d.arc([hx - 14, hy - 18, hx + 14, hy - 4], 195, 345, fill=(255, 255, 255, 220), width=max(2, lw - 1))
     else:
         d.rounded_rectangle([hx - 11, hy - 20, hx + 11, hy + 4], radius=5, fill=(71, 85, 105, 255), outline=INK, width=lw)
+
+
+def _draw_bicycle(
+    d: ImageDraw.ImageDraw,
+    bx: int,
+    ground_y: int,
+    s: int,
+    lw: int,
+    fr: int,
+    spin_speed: float = 0.0,
+    frame_color: tuple[int, int, int, int] = (239, 68, 68, 255),
+) -> tuple[tuple[int, int], tuple[int, int], tuple[int, int]]:
+    """Draw a detailed 2D cartoon bicycle and return (saddle_pos, handlebar_pos, crank_pos)."""
+    wr = max(18, int(s * 0.29))
+    rx, ry = bx - int(s * 0.44), ground_y - wr
+    fx, fy = bx + int(s * 0.44), ground_y - wr
+    kx, ky = bx - int(s * 0.04), ground_y - wr + int(s * 0.04)
+    seat_top = (bx - int(s * 0.16), ground_y - wr - int(s * 0.30))
+    head_top = (bx + int(s * 0.24), ground_y - wr - int(s * 0.33))
+    head_bot = (bx + int(s * 0.29), ground_y - wr - int(s * 0.20))
+    hbar_grip = (bx + int(s * 0.20), ground_y - wr - int(s * 0.46))
+
+    # Ground shadows under tires
+    d.ellipse([rx - wr, ground_y - int(s * 0.04), rx + wr, ground_y + int(s * 0.06)], fill=(15, 23, 42, 60))
+    d.ellipse([fx - wr, ground_y - int(s * 0.04), fx + wr, ground_y + int(s * 0.06)], fill=(15, 23, 42, 60))
+
+    # Wheels with tires, rims, and rotating spokes
+    tire_w = max(5, int(s * 0.055))
+    angle_off = fr * spin_speed
+    for wx, wy in ((rx, ry), (fx, fy)):
+        d.ellipse([wx - wr, wy - wr, wx + wr, wy + wr], outline=INK, width=tire_w + 4)
+        d.ellipse([wx - wr + 2, wy - wr + 2, wx + wr - 2, wy + wr - 2], outline=(30, 41, 59, 255), width=tire_w)
+        inner_r = max(8, wr - tire_w)
+        d.ellipse([wx - inner_r, wy - inner_r, wx + inner_r, wy + inner_r], outline=(203, 213, 225, 255), width=max(2, lw))
+        for sp in range(6):
+            ang = angle_off + sp * (math.pi / 3.0)
+            sx2 = wx + int(math.cos(ang) * inner_r)
+            sy2 = wy + int(math.sin(ang) * inner_r)
+            d.line([wx, wy, sx2, sy2], fill=(226, 232, 240, 230), width=max(1, lw - 1))
+        hub_r = max(4, int(s * 0.04))
+        d.ellipse([wx - hub_r, wy - hub_r, wx + hub_r, wy + hub_r], fill=(148, 163, 184, 255), outline=INK, width=max(1, lw - 1))
+
+    # Chain loop from rear hub to chainring
+    d.line([rx, ry - int(s * 0.04), kx, ky - int(s * 0.07)], fill=(51, 65, 85, 255), width=max(2, lw))
+    d.line([rx, ry + int(s * 0.04), kx, ky + int(s * 0.07)], fill=(51, 65, 85, 255), width=max(2, lw))
+
+    # Bicycle diamond frame (INK outline + colored tube)
+    tube_w = max(5, int(s * 0.042))
+    tubes = [
+        ((rx, ry), (kx, ky)),
+        ((rx, ry), seat_top),
+        ((kx, ky), seat_top),
+        ((kx, ky), head_bot),
+        (seat_top, head_top),
+        (head_top, head_bot),
+        (head_bot, (fx, fy)),
+    ]
+    for p1, p2 in tubes:
+        d.line([p1, p2], fill=INK, width=tube_w + lw * 2)
+    for p1, p2 in tubes:
+        d.line([p1, p2], fill=frame_color, width=tube_w)
+
+    # Seat post + saddle
+    saddle_y = seat_top[1] - int(s * 0.06)
+    d.line([seat_top, (seat_top[0] - int(s * 0.02), saddle_y)], fill=(148, 163, 184, 255), width=max(4, lw + 1))
+    d.rounded_rectangle(
+        [seat_top[0] - int(s * 0.11), saddle_y - int(s * 0.04), seat_top[0] + int(s * 0.08), saddle_y + int(s * 0.03)],
+        radius=6,
+        fill=(30, 41, 59, 255),
+        outline=INK,
+        width=max(2, lw),
+    )
+
+    # Stem + handlebars
+    d.line([head_top, hbar_grip], fill=INK, width=max(5, lw + 3))
+    d.line([head_top, hbar_grip], fill=(203, 213, 225, 255), width=max(3, lw + 1))
+    d.line([hbar_grip[0] - int(s * 0.06), hbar_grip[1], hbar_grip[0] + int(s * 0.04), hbar_grip[1]], fill=INK, width=max(6, lw + 3))
+
+    # Chainring gear + spinning crank
+    gear_r = max(8, int(s * 0.085))
+    d.ellipse([kx - gear_r, ky - gear_r, kx + gear_r, ky + gear_r], fill=(203, 213, 225, 255), outline=INK, width=max(2, lw))
+    cr_len = int(s * 0.11)
+    px_f = kx + int(math.cos(angle_off) * cr_len)
+    py_f = ky + int(math.sin(angle_off) * cr_len)
+    d.line([kx, ky, px_f, py_f], fill=INK, width=max(4, lw + 1))
+    d.rounded_rectangle([px_f - int(s * 0.04), py_f - 3, px_f + int(s * 0.04), py_f + 4], radius=2, fill=(30, 41, 59, 255), outline=INK, width=1)
+
+    return (seat_top[0] - int(s * 0.02), saddle_y), hbar_grip, (kx, ky)
+
+
+def _draw_cycling_helmet(
+    d: ImageDraw.ImageDraw,
+    hx1: int,
+    hy1: int,
+    hx2: int,
+    hcy: int,
+    s: int,
+    lw: int,
+    helmet_color: tuple[int, int, int, int] = (245, 158, 11, 255),
+) -> None:
+    """Draw a snug cycling helmet with visor, vents, and chin strap over the character's head."""
+    # Chin strap curving beneath the chin
+    d.arc([hx1 + int(s * 0.08), hcy - int(s * 0.30), hx2 - int(s * 0.08), hcy + int(s * 0.09)], 20, 160, fill=INK, width=max(2, lw))
+    # Main aerodynamic helmet dome
+    pad_x = int(s * 0.07)
+    d.chord([hx1 - pad_x, hy1 - int(s * 0.18), hx2 + pad_x, hy1 + int(s * 0.42)], 180, 360, fill=helmet_color, outline=INK, width=lw)
+    # Racing stripe & highlight
+    d.arc([hx1 + int(s * 0.06), hy1 - int(s * 0.12), hx2 - int(s * 0.06), hy1 + int(s * 0.26)], 195, 340, fill=_tint(helmet_color, 1.45), width=max(3, lw + 1))
+    # Vent cutouts
+    for vx in (-0.16, 0.0, 0.16):
+        cx_v = (hx1 + hx2) // 2 + int(vx * s)
+        d.rounded_rectangle([cx_v - int(s * 0.04), hy1 - int(s * 0.06), cx_v + int(s * 0.04), hy1 + int(s * 0.03)], radius=3, fill=(30, 41, 59, 255), outline=INK, width=1)
+    # Front brim / visor peak
+    d.rounded_rectangle([hx1 - pad_x - int(s * 0.02), hy1 + int(s * 0.16), hx2 + pad_x + int(s * 0.08), hy1 + int(s * 0.24)], radius=4, fill=_shade(helmet_color, 0.80), outline=INK, width=lw)
 
 
 def _draw_arm(
@@ -383,6 +602,18 @@ def _draw_arm(
         limb([(sx, sy), (sx + sign * int(s * 0.16), sy + int(s * 0.16)), (hx, hy)])
         if draw_prop_on_arm and prop != "none":
             _draw_prop(d, prop, hx, hy, lw, fr, s)
+    elif action == "thumbs_up":
+        ex, ey = sx + sign * int(s * 0.18), sy + int(s * 0.02)
+        hx, hy = sx + sign * int(s * 0.28), sy - int(s * 0.14) + int(phase * s * 0.02)
+        limb([(sx, sy), (ex, ey), (hx, hy)], draw_hand=False)
+        # Fist palm + finger creases
+        d.rounded_rectangle([hx - hand_r, hy - int(hand_r * 0.85), hx + hand_r, hy + int(hand_r * 0.85)], radius=5, fill=skin, outline=INK, width=lw)
+        for fy in (-0.28, 0.25):
+            fx0, fx1 = sorted([hx - sign * int(hand_r * 0.2), hx + sign * int(hand_r * 0.85)])
+            d.line([fx0, hy + int(hand_r * fy), fx1, hy + int(hand_r * fy)], fill=INK, width=max(1, lw - 1))
+        # Thumb clearly extending upward from the inner (body-facing) side of the fist
+        tx0, tx1 = sorted([hx - sign * int(hand_r * 0.95), hx - sign * int(hand_r * 0.22)])
+        d.rounded_rectangle([tx0, hy - int(hand_r * 1.95), tx1, hy - int(hand_r * 0.45)], radius=4, fill=skin, outline=INK, width=lw)
     else:
         hx, hy = sx + sign * int(s * 0.08), sy + int(s * 0.28) + int(phase * s * 0.02)
         limb([(sx, sy), (hx, hy)])
@@ -518,16 +749,70 @@ def _draw_cartoon_character(
     elif legs_act == "walk_cycle":
         body_dy -= int(abs(math.sin(fr * 0.34)) * s * 0.04)
 
+    is_riding = not is_partner and scene.pose == "riding_bike"
+    if is_riding:
+        # Draw bicycle on the ground plane beneath the seated rider
+        ground_y = cy + int(s * 0.88)
+        saddle_pt, hbar_pt, crank_pt = _draw_bicycle(
+            d,
+            bx=cx,
+            ground_y=ground_y,
+            s=s,
+            lw=lw,
+            fr=fr,
+            spin_speed=0.35,
+            frame_color=(239, 68, 68, 255),
+        )
+        # Align torso hips right onto the saddle with subtle pedaling bounce
+        body_dx = (saddle_pt[0] - cx) + int(s * 0.04)
+        body_dy = (saddle_pt[1] - (cy + int(s * 0.42))) + int(math.sin(fr * 0.35) * s * 0.015)
+
     tx = cx + body_dx
     ty = cy + body_dy
 
     # Ground contact shadow so characters never look floating
-    if not legs_act.startswith("sitting"):
+    if not legs_act.startswith("sitting") and not is_riding:
         d.ellipse([cx - int(s * 0.34), cy + int(s * 0.80), cx + int(s * 0.34), cy + int(s * 0.94)], fill=(15, 23, 42, 55))
 
     # Legs / Lower Body + Shoes
     body_slot = "body_sitting" if legs_act.startswith("sitting") else "body_standing"
-    if not _paste_slot(canvas, slots.get(body_slot), (tx - int(s * 0.55), ty - int(s * 0.25), tx + int(s * 0.55), ty + int(s * 0.95))):
+    if is_riding:
+        pants = (30, 41, 59, 255)
+        shoes = (241, 245, 249, 255)
+        ang = fr * 0.35
+        cr_len = int(s * 0.11)
+        hip_x, hip_y = tx - int(s * 0.04), ty + int(s * 0.40)
+        leg_w = max(8, int(s * 0.14))
+        for phase_off in (math.pi, 0.0):
+            px_p = crank_pt[0] + int(math.cos(ang + phase_off) * cr_len)
+            py_p = crank_pt[1] + int(math.sin(ang + phase_off) * cr_len)
+            knee_x = int((hip_x + px_p) * 0.5) + int(s * 0.11)
+            knee_y = int((hip_y + py_p) * 0.5) - int(s * 0.05)
+            d.line([(hip_x, hip_y), (knee_x, knee_y), (px_p, py_p)], fill=INK, width=leg_w + lw * 2, joint="curve")
+            d.line([(hip_x, hip_y), (knee_x, knee_y), (px_p, py_p)], fill=pants, width=leg_w, joint="curve")
+            d.rounded_rectangle([px_p - int(s * 0.06), py_p - int(s * 0.04), px_p + int(s * 0.10), py_p + int(s * 0.05)], radius=5, fill=shoes, outline=INK, width=lw)
+
+        d.rounded_rectangle([tx - int(s * 0.24), ty + int(s * 0.02), tx + int(s * 0.24), ty + int(s * 0.46)], radius=18, fill=shirt, outline=INK, width=lw)
+        d.chord([tx - int(s * 0.15), ty - int(s * 0.02), tx + int(s * 0.15), ty + int(s * 0.12)], 0, 180, fill=_tint(shirt, 1.25), outline=INK, width=max(1, lw - 1))
+        d.rectangle([tx - int(s * 0.08), ty - int(s * 0.08), tx + int(s * 0.08), ty + int(s * 0.04)], fill=_shade(skin, 0.90), outline=INK, width=max(1, lw - 1))
+
+        # Left arm grips handlebar (unless overridden to wave/point_up), right arm grips handlebar or gestures
+        arm_w = max(8, int(s * 0.11))
+        hand_r = max(7, int(s * 0.085))
+        l_sx, l_sy = tx + int(s * 0.10), ty + int(s * 0.14)
+        l_ex, l_ey = int((l_sx + hbar_pt[0]) * 0.5), int((l_sy + hbar_pt[1]) * 0.5) + int(s * 0.04)
+        d.line([(l_sx, l_sy), (l_ex, l_ey), hbar_pt], fill=INK, width=arm_w + lw * 2, joint="curve")
+        d.line([(l_sx, l_sy), (l_ex, l_ey), hbar_pt], fill=_shade(shirt, 0.94), width=arm_w, joint="curve")
+        d.ellipse([hbar_pt[0] - hand_r, hbar_pt[1] - hand_r, hbar_pt[0] + hand_r, hbar_pt[1] + hand_r], fill=skin, outline=INK, width=lw)
+        if scene.right_arm_action in ("wave", "point_up", "point_out", "thumbs_up"):
+            _draw_arm(d, "R", tx + int(s * 0.22), ty + int(s * 0.14), r_arm, s, lw, shirt, skin, fr, cur_prop, draw_prop_on_arm=False)
+        else:
+            r_sx, r_sy = tx + int(s * 0.20), ty + int(s * 0.14)
+            r_ex, r_ey = int((r_sx + hbar_pt[0]) * 0.5) + int(s * 0.03), int((r_sy + hbar_pt[1]) * 0.5) + int(s * 0.05)
+            d.line([(r_sx, r_sy), (r_ex, r_ey), hbar_pt], fill=INK, width=arm_w + lw * 2, joint="curve")
+            d.line([(r_sx, r_sy), (r_ex, r_ey), hbar_pt], fill=_shade(shirt, 0.94), width=arm_w, joint="curve")
+            d.ellipse([hbar_pt[0] - hand_r, hbar_pt[1] - hand_r, hbar_pt[0] + hand_r, hbar_pt[1] + hand_r], fill=skin, outline=INK, width=lw)
+    elif not _paste_slot(canvas, slots.get(body_slot), (tx - int(s * 0.55), ty - int(s * 0.25), tx + int(s * 0.55), ty + int(s * 0.95))):
         pants = (30, 41, 59, 255)
         shoes = (241, 245, 249, 255)
         if legs_act == "sitting_bed":
@@ -553,7 +838,7 @@ def _draw_cartoon_character(
 
         # Left & Right Arms
         _draw_arm(d, "L", tx - int(s * 0.26), ty + int(s * 0.14), l_arm, s, lw, shirt, skin, fr, cur_prop, draw_prop_on_arm=(cur_prop == "phone"))
-        _draw_arm(d, "R", tx + int(s * 0.26), ty + int(s * 0.14), r_arm, s, lw, shirt, skin, fr, cur_prop, draw_prop_on_arm=True)
+        _draw_arm(d, "R", tx + int(s * 0.26), ty + int(s * 0.14), r_arm, s, lw, shirt, skin, fr, cur_prop, draw_prop_on_arm=(cur_prop != "bike"))
 
     # Head Motion Offsets
     h_dx, h_dy = body_dx, body_dy
@@ -596,6 +881,9 @@ def _draw_cartoon_character(
                 d.polygon([(hcx + int(bx * s), hy1 + int(s * 0.17)), (hcx + int((bx + 0.12) * s), hy1 + int(s * 0.17)), (hcx + int((bx + 0.06) * s), hy1 + int(s * 0.31))], fill=hair, outline=INK, width=max(2, lw - 1))
             # Hair shine streak
             d.arc([hx1 + int(s * 0.14), hy1 + int(s * 0.04), hx2 - int(s * 0.14), hy1 + int(s * 0.22)], 195, 295, fill=_tint(hair, 1.35), width=max(2, lw))
+
+    if not is_partner and getattr(scene, "has_helmet", False):
+        _draw_cycling_helmet(d, hx1, hy1, hx2, hcy, s, lw)
 
     # Eyes (including wink, sad, teary & white specular highlights!)
     is_blink = (fr % max(24, int(fps * 2.6))) in (0, 1)
@@ -739,6 +1027,21 @@ def _apply_comic_fx(frame: Image.Image, comic_fx: str, fr_idx: int, cx: int, cy:
             r = 12 + ((fr_idx + i * 3) % 6) * 2
             px, py = cx + int(ox * s), cy + int(oy * s)
             d.polygon([(px, py - r), (px + 4, py - 4), (px + r, py), (px + 4, py + 4), (px, py + r), (px - 4, py + 4), (px - r, py), (px - 4, py - 4)], fill=(250, 204, 21, 255), outline=INK, width=2)
+    elif comic_fx == "chain_arrows":
+        # Glowing yellow energy arrows flowing along the bicycle chain from crank to rear wheel
+        ground_y = cy + int(s * 0.88)
+        wr = max(18, int(s * 0.29))
+        rx, ry = cx - int(s * 0.44), ground_y - wr
+        kx, ky = cx - int(s * 0.04), ground_y - wr + int(s * 0.04)
+        # Soft golden glow around crank & upper chain
+        d.line([kx, ky - int(s * 0.07), rx, ry - int(s * 0.04)], fill=(253, 224, 71, 140), width=max(8, int(s * 0.055)))
+        d.ellipse([kx - int(s * 0.14), ky - int(s * 0.14), kx + int(s * 0.14), ky + int(s * 0.14)], outline=(250, 204, 21, 220), width=max(4, int(s * 0.025)))
+        for k in range(3):
+            t_flow = ((fr_idx * 0.08 + k / 3.0) % 1.0)
+            ax = int(kx + (rx - kx) * t_flow)
+            ay = int((ky - int(s * 0.07)) + ((ry - int(s * 0.04)) - (ky - int(s * 0.07))) * t_flow)
+            aw = max(10, int(s * 0.065))
+            d.polygon([(ax - aw, ay), (ax + aw // 2, ay - aw // 2), (ax + aw // 2, ay + aw // 2)], fill=(250, 204, 21, 255), outline=INK, width=2)
 
 
 def render_story2d_scene(
@@ -791,6 +1094,9 @@ def render_story2d_scene(
     elif scene.pose == "sitting_chair" and scene.environment == "kitchen":
         cx_a, cx_b = int(width * 0.72), 0
         cy = int(height * 0.56)
+    elif scene.prop == "bike" and scene.pose != "riding_bike":
+        cx_a, cx_b = int(width * 0.38), 0
+        cy = int(height * (0.57 if is_vertical else 0.58))
     else:
         cx_a, cx_b = int(width * 0.50), 0
         cy = int(height * (0.57 if is_vertical else 0.58))
@@ -813,6 +1119,17 @@ def render_story2d_scene(
                 break
 
         frame = bg_base.copy()
+        if scene.prop == "bike" and scene.pose != "riding_bike":
+            _draw_bicycle(
+                ImageDraw.Draw(frame),
+                bx=cx_a + int(scale_px * 0.88),
+                ground_y=cy + int(scale_px * 0.88),
+                s=scale_px,
+                lw=max(2, int(scale_px * 0.025)),
+                fr=fr,
+                spin_speed=0.0,
+                frame_color=(239, 68, 68, 255),
+            )
         _draw_cartoon_character(
             canvas=frame,
             cx=cx_a,
@@ -847,7 +1164,11 @@ def render_story2d_scene(
 
         zoom = 1.0
         ox, oy = 0, 0
-        if scene.camera_angle == "zoom":
+        if scene.comic_fx == "chain_arrows" and scene.pose == "riding_bike":
+            zoom = 1.24 + 0.06 * t_norm
+            ox = -int(width * 0.02)
+            oy = int(height * 0.08)
+        elif scene.camera_angle == "zoom":
             zoom = 1.0 + 0.12 * t_norm
         elif scene.camera_angle == "close_up":
             zoom = 1.22
